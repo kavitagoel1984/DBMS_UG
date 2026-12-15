@@ -1,0 +1,667 @@
+<!doctype html>
+<!--
+  DBMS course homepage (26IMSC404DS04): one self-contained file.
+  Publish on GitHub Pages: save as index.html in the repository root, then
+  Settings > Pages > Deploy from branch > main / (root).
+
+  BEFORE PUBLISHING
+  1. Colours: edit the "institution colours" block at the top of the <style>.
+  2. Every item with a dashed amber outline on the page is a placeholder.
+     Search this file for class="todo" to find them.
+  3. Every link to add later is href="#" with an  ADD LINK  comment above it.
+  4. Calendar: put each date in the row's data-date="YYYY-MM-DD" attribute
+     and type the readable date in the Date cell; the "next date" banner
+     reads data-date automatically.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Management System (26IMSC404DS04) | BBA (CAM) Semester IV</title>
+<meta name="description" content="Course homepage for Database Management System, BBA (CAM) Semester IV, DAV Institute of Management, Faridabad: outcomes, work plan, calendar, materials, Tamil corner, assessment and contact.">
+<meta name="author" content="Kavita Goel">
+<meta property="og:title" content="Database Management System (26IMSC404DS04)">
+<meta property="og:description" content="Outcomes, work plan, calendar, materials and assessment for BBA (CAM) Semester IV.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ---- institution colours: edit these three ---- */
+  --brand:#7a1f2b;       /* main colour: header accents, headings, buttons */
+  --brand-ink:#ffffff;   /* text on top of --brand */
+  --highlight:#f2b63d;   /* warm highlight used behind dark text only */
+  /* ---- neutrals ---- */
+  --ink:#1c2330;
+  --muted:#4b5563;
+  --paper:#f5f6f8;
+  --surface:#ffffff;
+  --line:#d5dae1;
+  --soft:#f3e6e8;        /* light tint of the brand colour */
+  --panel:#14202e;
+  --panel-ink:#e8eef4;
+  --panel-muted:#a7b6c4;
+  --panel-key:#f2b63d;
+  --todo-bg:#fff4d6;
+  --todo-line:#a15c00;
+  --todo-ink:#6b3d00;
+  --font:"Noto Sans","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;color-scheme:light}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.7}
+a{color:var(--brand)}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:var(--brand-ink);padding:10px 16px;border-radius:6px;z-index:100}
+.skip:focus{left:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{line-height:1.25;margin:0;font-weight:700}
+h1{font-size:clamp(2rem,7vw,3.5rem);letter-spacing:-0.02em;line-height:1.1}
+h2{font-size:clamp(1.5rem,4.5vw,2rem);color:var(--brand)}
+h3{font-size:1.125rem}
+p{margin:0}
+.lede{color:var(--muted);max-width:64ch;margin-top:8px}
+.todo{background:var(--todo-bg);color:var(--todo-ink);outline:1.5px dashed var(--todo-line);outline-offset:2px;border-radius:3px;padding:0 4px}
+
+/* ---------- sticky menu (mobile first) ---------- */
+.top{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:3px solid var(--brand)}
+.bar{display:flex;align-items:center;gap:8px;min-height:56px}
+.brand-name{font-weight:700;color:var(--brand);text-decoration:none;margin-right:auto;font-size:1.0625rem}
+.icon-btn,.lang-btn{font:inherit;font-weight:600;min-height:44px;padding:6px 14px;border-radius:8px;border:2px solid var(--brand);background:transparent;color:var(--brand);cursor:pointer}
+.icon-btn:hover,.lang-btn:hover{background:var(--soft)}
+.top nav{display:none;border-top:1px solid var(--line)}
+.top nav.open{display:block}
+.top nav ul{list-style:none;margin:0;padding:8px 0;display:grid}
+.top nav a{display:block;padding:12px 8px;color:var(--ink);text-decoration:none;font-weight:500;border-left:4px solid transparent}
+.top nav a:hover{background:var(--soft)}
+.top nav a[aria-current="true"]{border-left-color:var(--brand);color:var(--brand);font-weight:700}
+@media (min-width:1000px){
+  .icon-btn{display:none}
+  .top .wrap{display:flex;align-items:center;gap:16px}
+  .bar{flex:0 0 auto;min-height:60px}
+  .top nav{display:block;border:0;flex:1}
+  .top nav ul{display:flex;flex-wrap:nowrap;justify-content:flex-end;padding:0;gap:0}
+  .top nav a{padding:20px 10px;font-size:.9rem;border-left:0;border-bottom:4px solid transparent;margin-bottom:-3px}
+  .top nav a[aria-current="true"]{border-bottom-color:var(--brand)}
+  .brand-name{margin-right:16px}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:40px 0 32px;background:var(--surface);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;gap:32px}
+.hero .tag{margin-top:16px;font-size:1.25rem;color:var(--muted);max-width:34ch}
+.meta{margin:24px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.meta li{background:var(--soft);color:var(--brand);font-weight:600;font-size:.875rem;padding:4px 12px;border-radius:999px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--brand)}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{filter:brightness(1.15)}
+.btn.ghost{color:var(--brand)}
+.btn.ghost:hover{background:var(--soft)}
+.fcard{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;margin:0}
+.fcard .q{padding:12px 18px;font-family:var(--mono);font-size:.8125rem;color:var(--panel-muted);border-bottom:1px solid #2b3b4c;overflow-wrap:anywhere}
+.fcard .q b{color:var(--panel-key);font-weight:600}
+.fcard dl{margin:0;padding:10px 0}
+.fcard .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:7px 18px}
+.fcard .row:nth-child(odd){background:rgba(255,255,255,.05)}
+.fcard dt{font-family:var(--mono);font-size:.8125rem;color:var(--panel-key);padding-top:2px}
+.fcard dd{margin:0;overflow-wrap:anywhere}
+.fcard a{color:#9fe0d8}
+.fcard .todo{background:#3a2c0a;color:#ffd98a;outline-color:#e0a030}
+.fname{font-weight:700;font-size:1.125rem}
+@media (min-width:860px){
+  .hero{padding:64px 0 56px}
+  .hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:48px}
+  .hero .wrap.single{display:block}
+}
+
+/* announcement */
+.notice{margin-top:32px;border:2px solid var(--highlight);background:#fffaf0;border-radius:8px;padding:20px 24px}
+.notice h2{font-size:1.125rem;color:var(--ink)}
+.notice ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.notice li{display:grid;gap:2px}
+.notice time{font-weight:600;font-size:.875rem;color:var(--muted)}
+@media (min-width:700px){.notice li{grid-template-columns:150px 1fr;gap:16px}}
+
+/* ---------- sections ---------- */
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+section.block.alt{background:var(--surface)}
+.tw{margin-top:24px;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tw:focus-visible{outline-offset:0}
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;padding:12px 16px;color:var(--muted);font-size:.9375rem;border-bottom:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.9375rem}
+thead th{background:var(--soft);color:var(--ink);font-weight:700;white-space:nowrap}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:700;color:var(--brand);white-space:nowrap}
+td.n{white-space:nowrap}
+.plan{min-width:860px}
+.note{margin-top:12px;color:var(--muted);font-size:.9375rem}
+
+/* outcomes: stacked records on phones */
+@media (max-width:699px){
+  .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .stack tr{display:block;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .stack tbody tr:last-child{border-bottom:0}
+  .stack th,.stack td{display:block;padding:2px 0;border:0}
+  .stack td[data-label]::before{content:attr(data-label) ": ";color:var(--muted);font-size:.875rem}
+  .stack td.n{white-space:normal}
+}
+
+/* calendar banner */
+.next{margin-top:24px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;background:var(--brand);color:var(--brand-ink);border-radius:8px;padding:16px 20px}
+.next .k{font-weight:600;font-size:.875rem;opacity:.95}
+.next .v{font-weight:700;font-size:1.125rem}
+.cal time{font-variant-numeric:tabular-nums}
+
+/* materials */
+.cards{margin-top:24px;display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:8px;padding:20px}
+.alt .card{background:var(--paper)}
+.card .u{font-size:.875rem;font-weight:700;color:var(--brand)}
+.card h3{margin:2px 0 12px}
+.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.links a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--brand);border-radius:6px;font-weight:600;text-decoration:none}
+.links a:hover{background:var(--soft)}
+@media (min-width:700px){.cards{grid-template-columns:1fr 1fr}}
+
+/* tamil corner */
+.ta-card{margin-top:24px;display:grid;gap:16px}
+.ta-unit{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--highlight);border-radius:8px;padding:20px 22px}
+.ta-unit h3{margin-bottom:8px}
+.ta-unit p{max-width:70ch;line-height:1.9}
+.ta-unit .en{display:block;font-size:.875rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+@media (min-width:860px){.ta-card{grid-template-columns:1fr 1fr}}
+
+/* assessment */
+.marks{margin-top:24px;display:grid;gap:16px}
+.mark{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}
+.alt .mark{background:var(--paper)}
+.mark .big{font-weight:700;font-size:2.5rem;line-height:1;color:var(--brand)}
+.mark h3{margin-top:6px}
+.mark p{color:var(--muted);margin-top:6px;font-size:.9375rem}
+@media (min-width:700px){.marks{grid-template-columns:repeat(2,1fr)}}
+.sub-h{margin-top:40px}
+.pattern{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:760px}
+.pattern li{padding-left:20px;position:relative}
+.pattern li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:8px;border-radius:2px;background:var(--brand)}
+
+/* contact */
+.contact{margin-top:24px;display:grid;gap:16px}
+.cbox{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}
+.cbox .l{font-size:.875rem;font-weight:600;color:var(--muted)}
+.cbox p+.l{margin-top:12px}
+@media (min-width:700px){.contact{grid-template-columns:repeat(3,1fr)}}
+
+footer{background:var(--panel);color:var(--panel-ink);padding:28px 0;font-size:.9375rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+footer .todo{background:#3a2c0a;color:#ffd98a;outline-color:#e0a030}
+
+@media print{
+  .top,.skip,.actions,.next{display:none}
+  body{background:#fff}
+  section.block{padding:20px 0;break-inside:avoid-page}
+  .plan{min-width:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand-name" href="#home">DBMS · BBA (CAM)</a>
+      <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch language to Tamil" lang="ta">தமிழ்</button>
+      <button class="icon-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-i18n="menu">Menu</button>
+    </div>
+    <nav id="nav" aria-label="Page sections">
+      <ul>
+        <li><a href="#home" data-i18n="nav.home">Home</a></li>
+        <li><a href="#outcomes" data-i18n="nav.outcomes">Outcomes</a></li>
+        <li><a href="#plan" data-i18n="nav.plan">Work Plan</a></li>
+        <li><a href="#calendar" data-i18n="nav.calendar">Calendar</a></li>
+        <li><a href="#materials" data-i18n="nav.materials">Materials</a></li>
+        <li><a href="#tamil" data-i18n="nav.tamil">Tamil Corner</a></li>
+        <li><a href="#assessment" data-i18n="nav.assessment">Assessment</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1. HOME ============ -->
+<section id="home" class="hero" aria-labelledby="home-h">
+  <div class="wrap">
+    <div>
+      <h1 id="home-h">Database Management System</h1>
+      <p class="tag" data-i18n="tagline">Learn how data is stored, modelled, queried and protected.</p>
+      <ul class="meta" aria-label="Course details">
+        <li>26IMSC404DS04</li>
+        <li>BBA (CAM), Semester IV</li>
+        <li>L-T-P 3-0-1</li>
+        <li>R2023</li>
+        <li>NEP-2020</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="#outcomes" data-i18n="cta.outcomes">See course outcomes</a>
+        <a class="btn ghost" href="#calendar" data-i18n="cta.calendar">View calendar</a>
+      </div>
+    </div>
+
+    <figure class="fcard" aria-label="Faculty card">
+      <div class="q"><b>SELECT</b> * <b>FROM</b> faculty <b>WHERE</b> course = '26IMSC404DS04';</div>
+      <dl>
+        <div class="row"><dt data-i18n="f.name">name</dt><dd class="fname">Kavita Goel</dd></div>
+        <div class="row"><dt data-i18n="f.role">role</dt><dd>Assistant Professor, Computer Science</dd></div>
+        <div class="row"><dt data-i18n="f.inst">institution</dt><dd>DAV Institute of Management, Faridabad (MD University)</dd></div>
+        <div class="row"><dt data-i18n="f.email">email</dt><dd><a href="mailto:kavitadavim@gmail.com">kavitadavim@gmail.com</a></dd></div>
+        <div class="row"><dt data-i18n="f.starts">classes begin</dt><dd><time datetime="2027-02-01">1 February 2027</time></dd></div>
+        <div class="row"><dt data-i18n="f.batch">batch</dt><dd>30 students · English medium</dd></div>
+      </dl>
+    </figure>
+  </div>
+
+  <div class="wrap single">
+    <div class="notice" role="region" aria-labelledby="ann-h">
+      <h2 id="ann-h" data-i18n="ann">Announcements</h2>
+      <ul>
+        <li><time datetime="2027-02-01">1 Feb 2027</time><span>Classes for Semester IV begin. Please check the Work Plan and Calendar on this page.</span></li>
+        <li><time><span class="todo">[date]</span></time><span class="todo">[Add your next announcement here]</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. OUTCOMES ============ -->
+<section id="outcomes" class="block" aria-labelledby="outcomes-h">
+  <div class="wrap">
+    <h2 id="outcomes-h" data-i18n="h.outcomes">Course outcomes</h2>
+    <p class="lede" data-i18n="l.outcomes">On successful completion of the course, students will be able to:</p>
+    <div class="tw" role="region" aria-label="Course outcomes table" tabindex="0">
+      <table class="stack">
+        <caption>Course outcomes (CO) with Bloom’s level and PO/PSO mapping.</caption>
+        <thead><tr>
+          <th scope="col">CO</th>
+          <th scope="col" data-i18n="th.statement">Statement</th>
+          <th scope="col" data-i18n="th.bloom">Bloom level</th>
+          <th scope="col" data-i18n="th.po">PO/PSO mapping</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">CO1</th><td>Differentiate between traditional file systems and database systems, and explain the objectives, advantages, limitations, structure and functions of a DBMS, including the role of the DBA.</td><td class="n" data-label="Bloom level">Understand (L2)</td><td class="n" data-label="PO/PSO"><span class="todo">[add PO/PSO]</span></td></tr>
+          <tr><th scope="row">CO2</th><td>Define key database terminology (entities, attributes, schema, sub-schema, keys) and classify database types and data models (hierarchical, network, relational, object-oriented).</td><td class="n" data-label="Bloom level">Remember / Understand (L1–L2)</td><td class="n" data-label="PO/PSO"><span class="todo">[add PO/PSO]</span></td></tr>
+          <tr><th scope="row">CO3</th><td>Analyze information requirements and construct conceptual models using ER diagrams and data dictionaries, following the database design life cycle.</td><td class="n" data-label="Bloom level">Analyze / Create (L4–L6)</td><td class="n" data-label="PO/PSO"><span class="todo">[add PO/PSO]</span></td></tr>
+          <tr><th scope="row">CO4</th><td>Apply relational concepts and normalization (1NF to BCNF) to design redundancy-free relational schemas.</td><td class="n" data-label="Bloom level">Apply (L3)</td><td class="n" data-label="PO/PSO"><span class="todo">[add PO/PSO]</span></td></tr>
+          <tr><th scope="row">CO5</th><td>Write SQL queries to create, manipulate and retrieve data using DBMS tools, and describe basic database security measures.</td><td class="n" data-label="Bloom level">Apply (L3)</td><td class="n" data-label="PO/PSO"><span class="todo">[add PO/PSO]</span></td></tr>
+          <tr><th scope="row">CO6</th><td>Compare centralized, client-server, parallel and distributed database architectures, and explain recovery procedures and remote backup systems.</td><td class="n" data-label="Bloom level">Understand / Analyze (L2–L4)</td><td class="n" data-label="PO/PSO"><span class="todo">[add PO/PSO]</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. WORK PLAN ============ -->
+<section id="plan" class="block alt" aria-labelledby="plan-h">
+  <div class="wrap">
+    <h2 id="plan-h" data-i18n="h.plan">Work plan</h2>
+    <p class="lede" data-i18n="l.plan">A tentative week-by-week plan from the syllabus. Dates of tests are in the Calendar.</p>
+    <div class="tw" role="region" aria-label="Work plan table, scrolls sideways on small screens" tabindex="0">
+      <table class="plan">
+        <caption>Tentative plan. Hours are theory + lab per week.</caption>
+        <thead><tr>
+          <th scope="col" data-i18n="th.week">Week</th>
+          <th scope="col" data-i18n="th.topic">Unit / topic</th>
+          <th scope="col" data-i18n="th.hours">Hours (T + L)</th>
+          <th scope="col">CO</th>
+          <th scope="col" data-i18n="th.method">T-L method</th>
+          <th scope="col" data-i18n="th.activity">Activity</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>Unit I: Concept of database; file system vs DBMS; objectives, advantages, limitations</td><td class="n">3 + 2</td><td class="n">CO1</td><td>Lecture, discussion</td><td>Lab: install the DBMS tool and explore a sample database</td></tr>
+          <tr><th scope="row">2</th><td>Unit I: Structure and functions of a DBMS; role of the DBA</td><td class="n">3 + 2</td><td class="n">CO1</td><td>Lecture, concept map</td><td>Draw the DBMS structure; list DBA duties</td></tr>
+          <tr><th scope="row">3</th><td>Unit I: Entities, attributes; schema and sub-schema; data</td><td class="n">3 + 2</td><td class="n">CO2, CO3</td><td>Lecture, worked examples</td><td>Lab: identify entities and attributes in a case study</td></tr>
+          <tr><th scope="row">4</th><td>Unit II: RDBMS terminologies; design goals; database modelling life cycle</td><td class="n">3 + 2</td><td class="n">CO2, CO3</td><td>Lecture, case study</td><td>ER diagram and data dictionary for a small system</td></tr>
+          <tr><th scope="row">5</th><td>Unit II: Keys (super, candidate, primary, foreign)</td><td class="n">3 + 2</td><td class="n">CO2, CO4</td><td>Lecture, problem solving</td><td>Identify keys in given relations</td></tr>
+          <tr><th scope="row">6</th><td>Unit II: Normalization: 1NF, 2NF, 3NF</td><td class="n">3 + 2</td><td class="n">CO4</td><td>Problem solving</td><td>Normalize a flat table step by step</td></tr>
+          <tr><th scope="row">7</th><td>Unit II: BCNF; pitfalls in RDBMS</td><td class="n">3 + 2</td><td class="n">CO4</td><td>Lecture, think-pair-share</td><td>Spot anomalies in a poorly designed schema</td></tr>
+          <tr><th scope="row">8</th><td>Unit II: SQL, part 1 (creating tables, inserting and updating data)</td><td class="n">3 + 2</td><td class="n">CO5</td><td>Live demo, hands-on</td><td>Lab: CREATE, INSERT, UPDATE, DELETE</td></tr>
+          <tr><th scope="row">9</th><td>Unit II: SQL, part 2 (SELECT, conditions, joins); object-oriented DBMS</td><td class="n">3 + 2</td><td class="n">CO5, CO2</td><td>Hands-on, discussion</td><td>Lab: query practice on the sample database</td></tr>
+          <tr><th scope="row">10</th><td>Unit III: Data models: hierarchical, network, relational</td><td class="n">3 + 2</td><td class="n">CO2</td><td>Lecture, comparison chart</td><td>Model one scenario in all three models</td></tr>
+          <tr><th scope="row">11</th><td>Unit III: Queries in DBMS; database security</td><td class="n">3 + 2</td><td class="n">CO5</td><td>Hands-on, discussion</td><td>Lab: user access with GRANT and REVOKE</td></tr>
+          <tr><th scope="row">12</th><td>Unit IV: Centralized and client-server systems</td><td class="n">3 + 2</td><td class="n">CO6</td><td>Lecture, diagrams</td><td>Sketch client-server request flow</td></tr>
+          <tr><th scope="row">13</th><td>Unit IV: Parallel and distributed systems</td><td class="n">3 + 2</td><td class="n">CO6</td><td>Lecture, comparison</td><td>Compare the four architectures in a table</td></tr>
+          <tr><th scope="row">14</th><td>Unit IV: Recovery procedures; remote backup systems</td><td class="n">3 + 2</td><td class="n">CO6</td><td>Lecture, scenario analysis</td><td>Plan recovery for a failure scenario</td></tr>
+          <tr><th scope="row">15</th><td>Revision and practicum viva</td><td class="n">3 + 2</td><td class="n">CO1–CO6</td><td>Revision, quiz</td><td>Mock paper; lab file submission</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><span class="todo">[Edit]</span> Assumes 3 theory hours and 2 lab hours per week over 15 weeks. Change the Hours column and weeks to match your timetable.</p>
+  </div>
+</section>
+
+<!-- ============ 4. CALENDAR ============ -->
+<section id="calendar" class="block" aria-labelledby="cal-h">
+  <div class="wrap">
+    <h2 id="cal-h" data-i18n="h.calendar">Calendar</h2>
+    <p class="lede" data-i18n="l.calendar">Assessments and key dates for Semester IV, 2027.</p>
+
+    <div class="next" id="next-banner" role="status" aria-live="polite">
+      <span class="k" id="next-k">Next key date</span>
+      <span class="v" id="next-v">Loading…</span>
+    </div>
+
+    <div class="tw" role="region" aria-label="Calendar table" tabindex="0">
+      <table class="cal">
+        <caption>Fill each date into data-date (YYYY-MM-DD) and the Date cell.</caption>
+        <thead><tr><th scope="col" data-i18n="th.event">Event</th><th scope="col" data-i18n="th.date">Date</th><th scope="col" data-i18n="th.covers">Covers</th></tr></thead>
+        <tbody id="cal-body">
+          <tr data-date="2027-02-01"><td>Semester begins</td><td><time datetime="2027-02-01">1 February 2027</time></td><td>Orientation, Unit I</td></tr>
+          <tr data-date=""><td>Assignment 1 due</td><td><span class="todo">[DD Month 2027]</span></td><td><span class="todo">[units]</span></td></tr>
+          <tr data-date=""><td>CAT / Internal Assessment 1</td><td><span class="todo">[DD Month 2027]</span></td><td><span class="todo">[units]</span></td></tr>
+          <tr data-date=""><td>Assignment 2 due</td><td><span class="todo">[DD Month 2027]</span></td><td><span class="todo">[units]</span></td></tr>
+          <tr data-date=""><td>CAT / Internal Assessment 2</td><td><span class="todo">[DD Month 2027]</span></td><td><span class="todo">[units]</span></td></tr>
+          <tr data-date=""><td>Practicum / lab viva</td><td><span class="todo">[DD Month 2027]</span></td><td>CO3, CO4, CO5</td></tr>
+          <tr data-date=""><td>End-semester examination</td><td><span class="todo">[DD Month 2027]</span></td><td>Units I–IV</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. MATERIALS ============ -->
+<section id="materials" class="block alt" aria-labelledby="mat-h">
+  <div class="wrap">
+    <h2 id="mat-h" data-i18n="h.materials">Learning materials</h2>
+    <p class="lede" data-i18n="l.materials">One card per unit. Links open when the material is uploaded.</p>
+    <div class="cards">
+
+      <article class="card">
+        <div class="u">Unit I</div>
+        <h3>Introduction to DBMS</h3>
+        <ul class="links">
+          <!-- ADD LINK --><li><a class="pending" href="#">Notes</a></li>
+          <!-- ADD LINK --><li><a class="pending" href="#">Slides</a></li>
+          <!-- ADD LINK --><li><a class="pending" href="#">Video</a></li>
+          <!-- ADD LINK --><li><a class="pending" href="#">Quiz</a></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="u">Unit II</div>
+        <h3>RDBMS and SQL</h3>
+        <ul class="links">
+          <!-- ADD LINK --><li><a class="pending" href="#">Notes</a></li>
+          <!-- ADD LINK --><li><a class="pending" href="#">Slides</a></li>
+          <!-- ADD LINK --><li><a class="pending" href="#">Video</a></li>
+          <!-- ADD LINK --><li><a class="pending" href="#">Quiz</a></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="u">Unit III</div>
+        <h3>Data Modelling Architecture and Design</h3>
+        <ul class="links">
+          <!-- ADD LINK --><li><a class="pending" href="#">Notes</a></li>
+          <!-- ADD LINK --><li><a class="pending" href="#">Slides</a></li>
+          <!-- ADD LINK --><li><a class="pending" href="#">Video</a></li>
+          <!-- ADD LINK --><li><a class="pending" href="#">Quiz</a></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="u">Unit IV</div>
+        <h3>Database System Architecture</h3>
+        <ul class="links">
+          <!-- ADD LINK --><li><a class="pending" href="#">Notes</a></li>
+          <!-- ADD LINK --><li><a class="pending" href="#">Slides</a></li>
+          <!-- ADD LINK --><li><a class="pending" href="#">Video</a></li>
+          <!-- ADD LINK --><li><a class="pending" href="#">Quiz</a></li>
+        </ul>
+      </article>
+    </div>
+    <p class="note">Suggested readings: Navathe, <em>Fundamental of Database System</em> (Addison Wesley); Rob, <em>Database System</em> (Thomson Learning); Singh, C. S., <em>Data Base System</em> (New Age Publications); Saini, S. P. S. and Anish Saini, <em>Database Management System</em> (Vayu Education of India).</p>
+  </div>
+</section>
+
+<!-- ============ 6. TAMIL CORNER ============ -->
+<section id="tamil" class="block" aria-labelledby="tamil-h">
+  <div class="wrap">
+    <h2 id="tamil-h" data-i18n="h.tamil">Tamil Corner</h2>
+    <p class="lede" data-i18n="l.tamil">Each unit in simple Tamil. Technical terms are kept in English so they match your books and exams.</p>
+    <div class="ta-card" lang="ta">
+
+      <article class="ta-unit">
+        <h3><span class="en" lang="en">Unit I</span>அலகு I: DBMS அறிமுகம்</h3>
+        <p>Database என்பது ஒழுங்காகச் சேமிக்கப்பட்ட தரவுகளின் தொகுப்பு. முன்பு File system-ல் தரவுகள் தனித்தனி files-ல் இருந்ததால் data redundancy (ஒரே தரவு பல இடங்களில் திரும்பத் திரும்ப இருப்பது) அதிகமாக இருந்தது. DBMS இந்தப் பிரச்சனைகளைக் குறைத்து, தரவைப் பகிரவும் பாதுகாக்கவும் உதவுகிறது. Entity என்பது நாம் தரவைச் சேமிக்க விரும்பும் பொருள் (எ.கா. Student); attribute என்பது அதன் விவரம் (Name, Roll No). Schema என்பது database-ன் ஒட்டுமொத்த அமைப்பு; sub-schema என்பது ஒரு பயனருக்குத் தேவையான பகுதி மட்டும். Database Administrator (DBA) என்பவர் database-ஐ நிர்வகித்துப் பாதுகாக்கும் நபர்.</p>
+      </article>
+
+      <article class="ta-unit">
+        <h3><span class="en" lang="en">Unit II</span>அலகு II: RDBMS மற்றும் SQL</h3>
+        <p>RDBMS-ல் தரவு tables-ஆக (rows மற்றும் columns) சேமிக்கப்படும். Key என்பது ஒரு row-ஐத் தனித்துவமாக அடையாளம் காண உதவும் attribute (எ.கா. Primary Key). Normalization என்பது தரவு திரும்பத் திரும்ப வருவதைக் குறைக்க ஒரு table-ஐச் சிறு சிறு tables-ஆகப் பிரிக்கும் முறை (1NF, 2NF, 3NF, BCNF). SQL என்பது database-உடன் பேசும் மொழி: table உருவாக்க CREATE, தரவு சேர்க்க INSERT, தரவைப் பார்க்க SELECT. Object Oriented DBMS-ல் தரவு objects-ஆகச் சேமிக்கப்படும்.</p>
+      </article>
+
+      <article class="ta-unit">
+        <h3><span class="en" lang="en">Unit III</span>அலகு III: Data Modelling மற்றும் வடிவமைப்பு</h3>
+        <p>Data model என்பது தரவு எவ்வாறு அமைக்கப்பட்டு ஒன்றோடொன்று இணைக்கப்படும் என்பதைக் காட்டும் வடிவம். Hierarchical model-ல் தரவு மரம் (tree) போல parent–child முறையில் இருக்கும். Network model-ல் ஒரு record-க்குப் பல parents இருக்கலாம். Relational model-ல் தரவு tables-ஆக இருக்கும்; இன்று மிகவும் பரவலாகப் பயன்படுவது இதுவே. Query என்பது database-இடம் கேட்கும் கேள்வி. Database security என்பது அனுமதி இல்லாதவர்கள் தரவைப் பார்க்கவோ மாற்றவோ முடியாமல் தடுப்பது (எ.கா. user accounts, passwords, access rights).</p>
+      </article>
+
+      <article class="ta-unit">
+        <h3><span class="en" lang="en">Unit IV</span>அலகு IV: Database System Architecture</h3>
+        <p>Centralized system-ல் எல்லாத் தரவும் ஒரே கணினியில் இருக்கும். Client-server system-ல் client கேட்கும், server பதில் தரும். Parallel system-ல் பல processors சேர்ந்து வேலை செய்யும்; Distributed system-ல் தரவு பல இடங்களில் உள்ள கணினிகளில் பிரிந்து இருக்கும். System செயலிழந்தால் தரவை மீட்க recovery procedures உதவும். Remote backup system என்பது தரவின் நகலை வேறு இடத்தில் வைத்திருப்பது; முதன்மை site பாதிக்கப்பட்டால் அங்கிருந்து தொடரலாம்.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. ASSESSMENT ============ -->
+<section id="assessment" class="block alt" aria-labelledby="as-h">
+  <div class="wrap">
+    <h2 id="as-h" data-i18n="h.assessment">Assessment</h2>
+    <p class="lede" data-i18n="l.assessment">Components, weightage and the rubric used for practical work.</p>
+
+    <div class="marks">
+      <div class="mark"><div class="big">50</div><h3>External marks</h3><p>End-semester theory paper, 3 hours.</p></div>
+      <div class="mark"><div class="big">50</div><h3>Practicum marks</h3><p>Lab work in SQL and DBMS tools (the “1” in L-T-P 3-0-1).</p></div>
+    </div>
+
+    <div class="tw" role="region" aria-label="Assessment components table" tabindex="0">
+      <table>
+        <caption>Assessment components and weightage.</caption>
+        <thead><tr><th scope="col" data-i18n="th.comp">Component</th><th scope="col" data-i18n="th.weight">Weightage</th><th scope="col">COs</th><th scope="col" data-i18n="th.format">Format</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">End-semester theory examination</th><td class="n">50 marks</td><td class="n">CO1–CO6</td><td>3 hours; Section A and Section B (see below)</td></tr>
+          <tr><th scope="row">Practicum</th><td class="n">50 marks</td><td class="n">CO3, CO4, CO5</td><td>Lab exercises, lab file and viva</td></tr>
+          <tr><th scope="row">CAT / Internal Assessment</th><td class="n"><span class="todo">[x]</span></td><td class="n"><span class="todo">[COs]</span></td><td><span class="todo">[format as per university scheme]</span></td></tr>
+          <tr><th scope="row">Assignments</th><td class="n"><span class="todo">[x]</span></td><td class="n"><span class="todo">[COs]</span></td><td><span class="todo">[format]</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h" data-i18n="h.pattern">How the theory paper is set</h3>
+    <ul class="pattern">
+      <li><strong>Section A:</strong> five compulsory short-answer questions from the whole syllabus, two marks each. Each answer should not exceed about 50 words.</li>
+      <li><strong>Section B:</strong> eight questions, two from each unit. Attempt four, choosing one question from each unit.</li>
+      <li>All Section B questions carry equal marks.</li>
+    </ul>
+
+    <h3 class="sub-h" data-i18n="h.rubric">Rubric: practical work and lab file (suggested)</h3>
+    <div class="tw" role="region" aria-label="Practical rubric table, scrolls sideways on small screens" tabindex="0">
+      <table class="plan" style="min-width:760px">
+        <caption>Edit the criteria and add marks per criterion to match your scheme. Each row is judged at one of four levels.</caption>
+        <thead><tr><th scope="col">Criterion</th><th scope="col">Excellent</th><th scope="col">Good</th><th scope="col">Satisfactory</th><th scope="col">Needs improvement</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Schema design (ER, keys, normalization)</th><td>Correct, complete and normalized with clear keys</td><td>Mostly correct; minor gaps in keys or normal forms</td><td>Partly correct; some redundancy remains</td><td>Incorrect or missing</td></tr>
+          <tr><th scope="row">SQL queries</th><td>All queries correct, efficient and tested</td><td>Most queries correct</td><td>Some queries work with help</td><td>Queries do not run or answer the question</td></tr>
+          <tr><th scope="row">Lab file and documentation</th><td>Complete, neat, with output and explanation</td><td>Complete with brief explanation</td><td>Incomplete or output missing</td><td>Largely missing</td></tr>
+          <tr><th scope="row">Viva and understanding</th><td>Explains choices and answers follow-ups confidently</td><td>Answers most questions correctly</td><td>Answers basic questions only</td><td>Cannot explain own work</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. CONTACT ============ -->
+<section id="contact" class="block" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h" data-i18n="h.contact">Contact</h2>
+    <div class="contact">
+      <div class="cbox">
+        <div class="l" data-i18n="c.office">Office hours</div>
+        <p><span class="todo">[days and times]</span></p>
+        <div class="l">Room</div>
+        <p><span class="todo">[room or department]</span></p>
+      </div>
+      <div class="cbox">
+        <div class="l" data-i18n="c.email">Email</div>
+        <p><a href="mailto:kavitadavim@gmail.com">kavitadavim@gmail.com</a></p>
+        <div class="l" data-i18n="c.reply">Please mention your course code in the subject line.</div>
+      </div>
+      <div class="cbox">
+        <div class="l">LMS</div>
+        <!-- ADD LINK --><p><a class="pending" href="#">Open the course on the LMS</a></p>
+        <div class="l" data-i18n="c.lms">Assignments and announcements are also posted there.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026–2027 Dr. Kavita Goel | Built with AI assistance (Claude)</span>
+    <span><span data-i18n="updated">Last updated</span>: <span class="todo">[DD Month YYYY]</span></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Tamil strings (English is the text already in the page) ---------- */
+  var TA = {
+    'skip':'உள்ளடக்கத்திற்குச் செல்',
+    'menu':'பட்டி',
+    'nav.home':'முகப்பு','nav.outcomes':'பாட விளைவுகள்','nav.plan':'கற்பித்தல் திட்டம்','nav.calendar':'நாட்காட்டி',
+    'nav.materials':'கற்றல் வளங்கள்','nav.tamil':'தமிழ் பகுதி','nav.assessment':'மதிப்பீடு','nav.contact':'தொடர்புக்கு',
+    'tagline':'தரவுகள் எவ்வாறு சேமிக்கப்படுகின்றன, வடிவமைக்கப்படுகின்றன, கேட்கப்படுகின்றன, பாதுகாக்கப்படுகின்றன என்பதைக் கற்போம்.',
+    'cta.outcomes':'பாட விளைவுகளைப் பார்க்க','cta.calendar':'நாட்காட்டியைப் பார்க்க',
+    'f.name':'பெயர்','f.role':'பதவி','f.inst':'நிறுவனம்','f.email':'மின்னஞ்சல்','f.starts':'வகுப்பு தொடக்கம்','f.batch':'மாணவர் குழு',
+    'ann':'அறிவிப்புகள்',
+    'h.outcomes':'பாட விளைவுகள்','l.outcomes':'பாடத்தை வெற்றிகரமாக முடித்தபின் மாணவர்கள் இவற்றைச் செய்ய முடியும்:',
+    'th.statement':'கூற்று','th.bloom':'ப்ளூம் நிலை','th.po':'PO/PSO இணைப்பு',
+    'h.plan':'கற்பித்தல் திட்டம்','l.plan':'பாடத்திட்டத்தின்படி வாரந்தோறும் தற்காலிகத் திட்டம். தேர்வு தேதிகள் நாட்காட்டியில் உள்ளன.',
+    'th.week':'வாரம்','th.topic':'அலகு / தலைப்பு','th.hours':'மணி (T + L)','th.method':'கற்பித்தல் முறை','th.activity':'செயல்பாடு',
+    'h.calendar':'நாட்காட்டி','l.calendar':'செமஸ்டர் IV, 2027-க்கான மதிப்பீடுகளும் முக்கிய தேதிகளும்.',
+    'th.event':'நிகழ்வு','th.date':'தேதி','th.covers':'உள்ளடக்கம்',
+    'h.materials':'கற்றல் வளங்கள்','l.materials':'ஒவ்வொரு அலகுக்கும் ஒரு அட்டை. பதிவேற்றியதும் இணைப்புகள் செயல்படும்.',
+    'h.tamil':'தமிழ் பகுதி','l.tamil':'ஒவ்வொரு அலகும் எளிய தமிழில். பாடநூல்களுடனும் தேர்வுகளுடனும் பொருந்த, தொழில்நுட்பச் சொற்கள் ஆங்கிலத்திலேயே உள்ளன.',
+    'h.assessment':'மதிப்பீடு','l.assessment':'மதிப்பீட்டுக் கூறுகள், மதிப்பெண் பங்கு, மற்றும் செய்முறைக்கான மதிப்பீட்டு அட்டவணை.',
+    'th.comp':'கூறு','th.weight':'மதிப்பெண் பங்கு','th.format':'வடிவம்',
+    'h.pattern':'கருத்தியல் தேர்வுத்தாள் அமைப்பு','h.rubric':'மதிப்பீட்டு அட்டவணை: செய்முறை மற்றும் lab file (பரிந்துரை)',
+    'h.contact':'தொடர்புக்கு','c.office':'அலுவலக நேரம்','c.email':'மின்னஞ்சல்',
+    'c.reply':'மின்னஞ்சல் தலைப்பில் பாடக் குறியீட்டைக் குறிப்பிடவும்.','c.lms':'பணிகளும் அறிவிப்புகளும் அங்கும் வெளியிடப்படும்.',
+    'updated':'கடைசியாகப் புதுப்பிக்கப்பட்டது',
+    'next.k':'அடுத்த முக்கிய தேதி','next.none':'இன்னும் தேதிகள் சேர்க்கப்படவில்லை. பின்னர் பார்க்கவும்.',
+    'next.today':'இன்று','next.in':'நாட்களில்','next.tomorrow':'நாளை'
+  };
+  var EN = { 'next.k':'Next key date','next.none':'No upcoming dates added yet. Please check back soon.','next.today':'today','next.in':'days to go','next.tomorrow':'tomorrow' };
+
+  var lang = 'en';
+  var nodes = document.querySelectorAll('[data-i18n]');
+  nodes.forEach(function (n) { n.setAttribute('data-en', n.textContent); });
+
+  function t(key) { return lang === 'ta' ? (TA[key] || EN[key]) : EN[key]; }
+
+  function setLang(l, save) {
+    lang = l;
+    nodes.forEach(function (n) {
+      var k = n.getAttribute('data-i18n');
+      if (l === 'ta' && TA[k]) { n.textContent = TA[k]; n.setAttribute('lang', 'ta'); }
+      else { n.textContent = n.getAttribute('data-en'); n.removeAttribute('lang'); }
+    });
+    var b = document.getElementById('lang-btn');
+    if (l === 'ta') { b.textContent = 'English'; b.setAttribute('lang', 'en'); b.setAttribute('aria-label', 'Switch language to English'); }
+    else { b.textContent = 'தமிழ்'; b.setAttribute('lang', 'ta'); b.setAttribute('aria-label', 'Switch language to Tamil'); }
+    nextDate();
+    if (save) { try { localStorage.setItem('dbms-lang', l); } catch (e) {} }
+  }
+
+  document.getElementById('lang-btn').addEventListener('click', function () {
+    setLang(lang === 'en' ? 'ta' : 'en', true);
+  });
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = document.getElementById('menu-btn');
+  var nav = document.getElementById('nav');
+  menuBtn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  /* ---------- highlight current section in the menu ---------- */
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) {
+            if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var s = document.querySelector(a.getAttribute('href'));
+      if (s) io.observe(s);
+    });
+  }
+
+  /* ---------- "next key date" banner ---------- */
+  function nextDate() {
+    var rows = document.querySelectorAll('#cal-body tr[data-date]');
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var best = null;
+    rows.forEach(function (r) {
+      var d = r.getAttribute('data-date');
+      if (!d) return;
+      var when = new Date(d + 'T00:00:00');
+      if (isNaN(when.getTime()) || when < today) return;
+      if (!best || when < best.when) best = { when: when, row: r };
+    });
+    var k = document.getElementById('next-k');
+    var v = document.getElementById('next-v');
+    k.textContent = t('next.k');
+    if (!best) { v.textContent = t('next.none'); return; }
+    var days = Math.round((best.when - today) / 86400000);
+    var name = best.row.cells[0].textContent.trim();
+    var fmt;
+    try { fmt = best.when.toLocaleDateString(lang === 'ta' ? 'ta-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { fmt = best.row.getAttribute('data-date'); }
+    var when = days === 0 ? t('next.today') : (days === 1 ? t('next.tomorrow') : days + ' ' + t('next.in'));
+    v.textContent = name + ': ' + fmt + ' (' + when + ')';
+  }
+
+  /* links still set to "#" should not jump to the top of the page */
+  document.querySelectorAll('a.pending').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (a.getAttribute('href') === '#') e.preventDefault(); });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem('dbms-lang'); } catch (e) {}
+  setLang(saved === 'ta' ? 'ta' : 'en', false);
+})();
+</script>
+</body>
+</html>
